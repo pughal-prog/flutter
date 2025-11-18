@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Chat 💕</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f8f8f8; }
+        .chat-container { max-width: 400px; margin: 0 auto; height: 100vh; background: white; display: flex; flex-direction: column; }
+        .header { background: #f8f8f8; padding: 15px; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #ff69b4; display: flex; align-items: center; justify-content: center; color: white; }
+        .user-info { margin-left: 12px; }
+        .name { font-weight: 600; font-size: 18px; }
+        .status { color: #00c851; font-size: 12px; }
+        .messages { flex: 1; padding: 16px; overflow-y: auto; }
+        .message { margin: 8px 0; display: flex; }
+        .message.me { justify-content: flex-end; }
+        .bubble { max-width: 70%; padding: 12px 16px; border-radius: 20px; }
+        .bubble.me { background: #007aff; color: white; }
+        .bubble.other { background: #e5e5ea; color: black; }
+        .input-area { padding: 16px; border-top: 1px solid #e5e5e5; display: flex; gap: 8px; }
+        .input { flex: 1; padding: 12px 16px; border: none; background: #f2f2f7; border-radius: 25px; outline: none; }
+        .send-btn { width: 44px; height: 44px; border-radius: 50%; background: #007aff; border: none; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="header">
+            <div class="avatar">💕</div>
+            <div class="user-info">
+                <div class="name">My Love 💕</div>
+                <div class="status">Online</div>
+            </div>
+        </div>
+        <div class="messages" id="messages">
+            <div class="message">
+                <div class="bubble other">Hey babe! 💕</div>
+            </div>
+            <div class="message me">
+                <div class="bubble me">Hi love! How was your day?</div>
+            </div>
+        </div>
+        <div class="input-area">
+            <input type="text" class="input" placeholder="Type a message..." id="messageInput">
+            <button class="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        const replies = ['I love you too! ❤️', 'That sounds amazing! 😊', 'Can\'t wait to see you! 💕', 'You always make me smile 😘'];
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const messages = document.getElementById('messages');
+            
+            if (input.value.trim()) {
+                const userMsg = input.value.trim();
+                messages.innerHTML += `<div class="message me"><div class="bubble me">${userMsg}</div></div>`;
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+                
+                // Show typing indicator
+                messages.innerHTML += `<div class="message typing"><div class="bubble other">💭 typing...</div></div>`;
+                messages.scrollTop = messages.scrollHeight;
+                
+                setTimeout(() => {
+                    // Remove typing indicator
+                    const typingMsg = messages.querySelector('.typing');
+                    if (typingMsg) typingMsg.remove();
+                    
+                    // Add reply
+                    const reply = getSmartReply(userMsg);
+                    messages.innerHTML += `<div class="message"><div class="bubble other">${reply}</div></div>`;
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1500);
+            }
+        }
+        
+        function getSmartReply(msg) {
+            const lowerMsg = msg.toLowerCase();
+            if (lowerMsg.includes('love') || lowerMsg.includes('❤️')) return 'I love you more! ❤️💕';
+            if (lowerMsg.includes('miss')) return 'I miss you too baby! 🥰';
+            if (lowerMsg.includes('how') && lowerMsg.includes('day')) return 'My day is perfect now that I\'m talking to you! 😘';
+            if (lowerMsg.includes('beautiful') || lowerMsg.includes('pretty')) return 'You\'re the most beautiful! 💖';
+            if (lowerMsg.includes('dinner') || lowerMsg.includes('eat')) return 'Let\'s have dinner together soon! 🍽️💕';
+            return replies[Math.floor(Math.random() * replies.length)];
+        }
+        
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
